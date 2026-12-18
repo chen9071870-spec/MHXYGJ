@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1a1a">
+<title>梦幻西游 · 藏宝阁账号估值</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <span>藏宝阁账号估值</span>
+  </div>
+  <div class="actions">
+    <a class="btn ghost small" href="search.html" style="text-decoration:none;display:inline-flex;align-items:center;">监控</a>
+    <a class="btn ghost small" href="watch.html" style="text-decoration:none;display:inline-flex;align-items:center;">链接监控</a>
+    <a class="btn ghost small" href="pet.html" style="text-decoration:none;display:inline-flex;align-items:center;">召唤兽搜索</a>
+    <button class="btn ghost" id="btn-import">导入</button>
+    <button class="btn primary" id="btn-export">导出</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="basic">基础</button>
+  <button class="tab" data-tab="renxiu">人修</button>
+  <button class="tab" data-tab="chongxiu">宠修</button>
+  <button class="tab" data-tab="skill">技能</button>
+  <button class="tab" data-tab="base">底子</button>
+  <button class="tab" data-tab="tier">装备宝宝</button>
+  <button class="tab" data-tab="param">参数</button>
+</nav>
+
+<main id="main">
+
+  <section class="page active" id="page-basic">
+    <div class="card">
+      <h2>角色信息</h2>
+      <div class="grid">
+        <label class="field"><span>等级</span><input type="number" inputmode="numeric" data-num="character.level" min="1" max="175" placeholder="175"></label>
+        <label class="field"><span>门派</span><input type="text" data-text="character.sect" placeholder="如 阴曹地府"></label>
+        <label class="field"><span>总经验（亿）</span><input type="number" inputmode="decimal" data-num="character.totalExpYi" step="1" placeholder="774"></label>
+        <label class="field"><span>化圣层数</span><input type="number" inputmode="numeric" data-num="character.huaShengLayers" min="0" max="9" placeholder="0"></label>
+        <label class="field"><span id="jiyuan-label">机缘（点）</span><input type="number" inputmode="numeric" data-num="character.jiYuan" min="0" max="200" placeholder="57"></label>
+        <label class="field"><span>乾元丹（颗）</span><input type="number" inputmode="numeric" data-num="character.qianYuanDan" min="0" max="9" placeholder="9"></label>
+        <label class="field"><span>潜能果（个）</span><input type="number" inputmode="numeric" data-num="character.potentialFruitCount" min="0" max="200" placeholder="200"></label>
+        <label class="field"><span>售价（元）</span><input type="number" inputmode="decimal" data-num="character.salePrice" min="0" step="0.01" placeholder="如 16999"></label>
+      </div>
+      <p class="hint">留空的项目会按“缺失”处理并在下方提示，不影响其他项计算。神器积分已取消统计与估价。</p>
+      <p class="hint import-note" id="import-note" hidden></p>
+    </div>
+    <div class="card">
+      <h2>外观 / 家园 <small>仅计数，价格见参数页</small></h2>
+      <div class="grid">
+        <label class="field"><span>锦衣总数（件）</span><input type="number" inputmode="numeric" data-num="character.jinYiCount" min="0" placeholder="44"></label>
+        <label class="field"><span>祥瑞总数（只）</span><input type="number" inputmode="numeric" data-num="character.xiangRuiCount" min="0" placeholder="9"></label>
+        <label class="field"><span>施法/攻击特效（个）</span><input type="number" inputmode="numeric" data-num="character.teXiaoCount" min="0" placeholder="0"></label>
+        <label class="field"><span>仓颉神木（等级）</span><input type="number" inputmode="numeric" data-num="character.cangJieLevel" min="0" placeholder="28"></label>
+        <label class="field"><span>居住房屋</span><input type="text" data-text="character.houseType" placeholder="无 / 普通 / 华宅 / 豪宅"></label>
+        <label class="field"><span>房屋风水</span><input type="text" data-text="character.houseFengShui" placeholder="如 紫气东来"></label>
+      </div>
+      <p class="hint">仓颉神木仅展示等级，不参与估价。特效总数 ≥ 1 个加固定金额；房屋按“豪宅 + 紫气东来”加固定金额，其余为 0（金额在参数页调整）。</p>
+    </div>
+    <div class="card">
+      <h2>快捷操作</h2>
+      <div class="row">
+        <button class="btn ghost" id="btn-demo">载入示例</button>
+        <button class="btn ghost" id="btn-clear">清空全部</button>
+      </div>
+      <p class="hint">数据只保存在本机浏览器（localStorage），不会上传到任何服务器。</p>
+    </div>
+  </section>
+
+  <section class="page" id="page-renxiu">
+    <div class="card">
+      <h2>人物修炼 <small>0–25 级</small></h2>
+      <div class="grid">
+        <label class="field"><span>攻击修炼</span><input type="number" inputmode="numeric" data-num="character.renXiu.gong" min="0" max="25" placeholder="25"></label>
+        <label class="field"><span>防御修炼</span><input type="number" inputmode="numeric" data-num="character.renXiu.fang" min="0" max="25" placeholder="25"></label>
+        <label class="field"><span>法术修炼</span><input type="number" inputmode="numeric" data-num="character.renXiu.fa" min="0" max="25" placeholder="25"></label>
+        <label class="field"><span>抗法修炼</span><input type="number" inputmode="numeric" data-num="character.renXiu.kang" min="0" max="25" placeholder="25"></label>
+        <label class="field"><span>猎术（仅展示）</span><input type="number" inputmode="numeric" data-num="character.shouShu" min="0" max="25" placeholder="0"></label>
+      </div>
+      <p class="hint">按官方逐级消耗表折算：攻/法修 0→25 累计 20,325 万两，防/抗修 13,550 万两。</p>
+    </div>
+  </section>
+
+  <section class="page" id="page-chongxiu">
+    <div class="card">
+      <h2>召唤兽修炼 <small>0–25 级</small></h2>
+      <div class="grid">
+        <label class="field"><span>攻击控制力</span><input type="number" inputmode="numeric" data-num="character.chongXiu.gong" min="0" max="25" placeholder="25"></label>
+        <label class="field"><span>防御控制力</span><input type="number" inputmode="numeric" data-num="character.chongXiu.fang" min="0" max="25" placeholder="25"></label>
+        <label class="field"><span>法术控制力</span><input type="number" inputmode="numeric" data-num="character.chongXiu.fa" min="0" max="25" placeholder="25"></label>
+        <label class="field"><span>抗法控制力</span><input type="number" inputmode="numeric" data-num="character.chongXiu.kang" min="0" max="25" placeholder="25"></label>
+      </div>
+      <p class="hint">按修炼果折算：0→25 共需 67,750 万经验 ≈ 451 个修炼果。</p>
+    </div>
+  </section>
+
+  <section class="page" id="page-skill">
+    <div class="card">
+      <h2>师门技能 <small>0–180 级</small></h2>
+      <div class="grid" id="skill-grid"></div>
+      <p class="hint">0→180 累计 21,292 万两；156→180 每项 15,691 万两。</p>
+    </div>
+  </section>
+
+  <section class="page" id="page-base">
+    <div class="card">
+      <h2>生活技能</h2>
+      <div class="grid">
+        <label class="field"><span>强壮</span><input type="number" inputmode="numeric" data-num="character.qiangZhuang" min="0" max="60" placeholder="0"></label>
+        <label class="field"><span>神速</span><input type="number" inputmode="numeric" data-num="character.shenSu" min="0" max="60" placeholder="0"></label>
+        <label class="field"><span>育兽术（仅展示）</span><input type="number" inputmode="numeric" data-num="character.yuShouShu" min="0" max="40" placeholder="0"></label>
+      </div>
+      <p class="hint">0→45 累计 25,560 万两；0→60 累计 90,305 万两。育兽术仅记录，不参与计价。</p>
+    </div>
+    <div class="card">
+      <h2>坐骑 <small>成长值</small></h2>
+      <div id="mount-list" class="mount-list"></div>
+      <button class="btn ghost block" id="btn-add-mount">+ 添加坐骑</button>
+      <p class="hint">成长 &gt; 2.3 加 100，2.2–2.3 加 50（可在参数页调整）。</p>
+    </div>
+    <div class="card">
+      <h2>外观溢价</h2>
+      <label class="field"><span>全局加价（元）</span><input type="number" inputmode="numeric" data-param="appearanceBonus" min="0" placeholder="0"></label>
+    </div>
+  </section>
+
+  <section class="page" id="page-tier">
+    <div class="card">
+      <h2>装备档位</h2>
+      <div class="counters" id="counter-equip"></div>
+    </div>
+    <div class="card">
+      <h2>灵饰档位</h2>
+      <div class="counters" id="counter-lingshi"></div>
+    </div>
+    <div class="card">
+      <h2>召唤兽档位</h2>
+      <div class="counters" id="counter-pet"></div>
+    </div>
+    <div class="card">
+      <h2>孩子档位</h2>
+      <div class="counters" id="counter-child"></div>
+    </div>
+    <p class="hint" style="padding:0 4px 12px">档位价格在“参数”页可改；不确定的归入最低档。</p>
+  </section>
+
+  <section class="page" id="page-param">
+    <div class="card">
+      <h2>金价与折现</h2>
+      <div class="grid">
+        <label class="field"><span>金价（元/万两）</span><input type="number" inputmode="decimal" data-param="goldRate" step="0.0001" placeholder="0.0716"></label>
+        <label class="field"><span>人修折现</span><input type="number" inputmode="decimal" data-param="discounts.renXiu" step="0.05" min="0" max="1"></label>
+        <label class="field"><span>宠修折现</span><input type="number" inputmode="decimal" data-param="discounts.chongXiu" step="0.05" min="0" max="1"></label>
+        <label class="field"><span>技能折现</span><input type="number" inputmode="decimal" data-param="discounts.skill" step="0.05" min="0" max="1"></label>
+        <label class="field"><span>乾元丹折现</span><input type="number" inputmode="decimal" data-param="discounts.qianYuanDan" step="0.05" min="0" max="1"></label>
+        <label class="field"><span>强壮神速折现</span><input type="number" inputmode="decimal" data-param="discounts.strong" step="0.05" min="0" max="1"></label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>固定金额</h2>
+      <div class="grid">
+        <label class="field"><span>潜能果单价（元）</span><input type="number" inputmode="numeric" data-param="potentialFruitUnit" min="0"></label>
+        <label class="field"><span>化圣每层（元）</span><input type="number" inputmode="numeric" data-param="huaShengUnit" min="0"></label>
+        <label class="field"><span>经验阈值1（亿）</span><input type="number" inputmode="numeric" data-param="expBonus.threshold1"></label>
+        <label class="field"><span>奖金1（元）</span><input type="number" inputmode="numeric" data-param="expBonus.bonus1"></label>
+        <label class="field"><span>经验阈值2（亿）</span><input type="number" inputmode="numeric" data-param="expBonus.threshold2"></label>
+        <label class="field"><span>奖金2（元）</span><input type="number" inputmode="numeric" data-param="expBonus.bonus2"></label>
+        <label class="field"><span>特效≥1个加（元）</span><input type="number" inputmode="numeric" data-param="effectBonus" min="0"></label>
+        <label class="field"><span>房屋加价（元）</span><input type="number" inputmode="numeric" data-param="house.price" min="0"></label>
+        <label class="field"><span>机缘满点（读不到上限时）</span><input type="number" inputmode="numeric" data-param="jiYuan.full"></label>
+        <label class="field"><span>机缘满分奖金（元）</span><input type="number" inputmode="numeric" data-param="jiYuan.fullBonus"></label>
+        <label class="field"><span>机缘达标比例（%）</span><input type="number" inputmode="numeric" data-param="jiYuan.thresholdPercent" min="0" max="100"></label>
+        <label class="field"><span>坐骑高档线</span><input type="number" inputmode="decimal" step="0.01" data-param="mountBonus.t2"></label>
+        <label class="field"><span>坐骑高档奖金</span><input type="number" inputmode="numeric" data-param="mountBonus.b2"></label>
+        <label class="field"><span>坐骑低档线</span><input type="number" inputmode="decimal" step="0.01" data-param="mountBonus.t1"></label>
+        <label class="field"><span>坐骑低档奖金</span><input type="number" inputmode="numeric" data-param="mountBonus.b1"></label>
+        <label class="field"><span>修炼果单价（万两）</span><input type="number" inputmode="numeric" data-param="fruitPrice"></label>
+        <label class="field"><span>每果经验（万）</span><input type="number" inputmode="numeric" data-param="fruitExp"></label>
+      </div>
+      <p class="hint">房屋加价规则：居住房屋为「豪宅」且风水为「紫气东来」时计入，其余房屋为 0。神器积分不再估价。</p>
+    </div>
+    <div class="card">
+      <h2>档位价格（元）</h2>
+      <div class="grid" id="price-grid"></div>
+    </div>
+    <div class="card">
+      <h2>参数云端同步</h2>
+      <p class="hint" id="cloud-status">正在检查云端参数…</p>
+      <div class="row">
+        <button class="btn ghost small" id="btn-cloud-pull">立即拉取云端</button>
+        <a class="btn ghost small" id="btn-cloud-edit" target="_blank" rel="noopener">在 GitHub 上直接改</a>
+      </div>
+      <details class="cloud-adv">
+        <summary>把当前参数保存到云端（需 GitHub Token，只需配置一次）</summary>
+        <p class="hint">Token 只存在<b>本机这个浏览器</b>里，用途仅限写入本仓库的 <code>params.json</code>。建议用 fine-grained token，只选这一个仓库、权限只给 <b>Contents: Read and write</b>，并设置过期时间。保存后其他设备约 1 分钟刷新即同步。</p>
+        <input type="password" id="cloud-token" placeholder="github_pat_… 或 ghp_…" autocomplete="off">
+        <div class="row" style="margin-top:8px">
+          <button class="btn primary small" id="btn-cloud-push">保存到云端</button>
+          <button class="btn ghost small" id="btn-cloud-forget">清除已存 Token</button>
+        </div>
+        <p class="hint" id="cloud-push-msg"></p>
+      </details>
+    </div>
+    <div class="card">
+      <h2>恢复</h2>
+      <button class="btn ghost block" id="btn-reset-params">恢复默认参数</button>
+      <p class="hint">参数与录入内容都保存在本机，换设备需重新填写或重新导入。</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="drawer" id="detail-drawer">
+  <div class="drawer-inner">
+    <div class="drawer-head">
+      <h2>估值明细</h2>
+      <button class="btn ghost small" id="btn-close-detail">收起</button>
+    </div>
+    <div id="result-list" class="result-list"></div>
+  </div>
+</div>
+
+<footer class="summary">
+  <div class="sum-left">
+    <div class="sum-label">估值合计</div>
+    <div class="sum-value" id="total">¥0</div>
+  </div>
+  <div class="sum-right">
+    <div class="sum-price" id="sum-price">售价 — · 折扣 —</div>
+    <div class="sum-sub">
+      <span class="sum-meta" id="missing-count">—</span>
+      <button class="btn ghost small" id="btn-detail">明细</button>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="import-modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>从藏宝阁页面导入</h2>
+      <button class="btn ghost small" id="btn-close-import">关闭</button>
+    </div>
+    <div class="bm-box">
+      <p class="hint"><b>方式一（推荐）：书签一键导入</b><br>
+        把下面这个按钮<b>拖到浏览器书签栏</b>（只需做一次）。以后在藏宝阁账号详情页点它，数据会自动带过来，不用复制任何源码。</p>
+      <div class="row">
+        <a class="btn primary small" id="bm-link" href="#" draggable="true">⚡ 导入藏宝阁账号</a>
+        <button class="btn ghost small" id="bm-copy">复制书签代码</button>
+      </div>
+      <p class="hint" id="bm-tip"></p>
+    </div>
+    <p class="hint">
+      <b>方式二：粘贴源码</b>——电脑上打开账号详情页 → 右键“查看网页源代码”（或 Ctrl+U）→ 全选复制 → 粘贴到下方。<br>
+      也可以直接粘贴页面里 <code>equip_desc_value</code> 那段以 <code>@</code> 开头的密文。<br>
+      两种方式都只在本机浏览器内解码，不上传任何数据。
+    </p>
+    <textarea id="import-text" placeholder="粘贴页面源码，或 @盐@base64 密文…"></textarea>
+    <div class="row">
+      <button class="btn primary" id="btn-do-import">解析并填入</button>
+      <button class="btn ghost" id="btn-clear-import">清空</button>
+    </div>
+    <div id="import-msg" class="msg"></div>
+  </div>
+</div>
+
+<script src="js/config-data.js"></script>
+<script src="js/skill-map.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/cbg.js"></script>
+<script src="vendor/exceljs.min.js"></script>
+<script src="js/export.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

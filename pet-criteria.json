@@ -1,0 +1,32 @@
+{
+  "rev": 1794969681786,
+  "updatedAt": "2026-11-18T02:41:21.786Z",
+  "schemes": [
+    {
+      "id": "pet_mwlhifjhs7m0",
+      "name": "方案一",
+      "enabled": true,
+      "criteria": {
+        "price_max": "600000",
+        "serverid": "215",
+        "kindid": "69,75",
+        "is_baobao": "1",
+        "skill": "405,416,425,404,401,434,411,435"
+      }
+    },
+    {
+      "id": "pet_mwlifrwfcroa",
+      "name": "须弥",
+      "enabled": true,
+      "criteria": {
+        "speed_aptitude_min": "1400",
+        "high_neidan_level": "1",
+        "price_max": "330000",
+        "kindid": "69,75",
+        "is_baobao": "1",
+        "skill": "661,424,577,578,1,422",
+        "high_neidan": "928"
+      }
+    }
+  ]
+}
